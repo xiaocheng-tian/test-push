@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}歌手{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <span class="eyebrow">Artists</span>
+    <h1>歌手与制作人</h1>
+    <p class="lead">认识站内收录的音乐人，看看他们来自哪里，又留下了哪些代表作品。</p>
+  </div>
+</section>
+
+<section class="card-grid">
+  {% for artist in artists %}
+    <article class="artist-card" style="--accent: {{ artist.color }}">
+      <span class="pill">{{ artist.genre }}</span>
+      <h3>{{ artist.name }}</h3>
+      <p>{{ artist.city }}</p>
+      <p>{{ artist.bio }}</p>
+      <div class="meta-row">
+        <span>{{ artist.song_total }} 首歌曲</span>
+        <strong>{{ artist.album_total }} 张专辑</strong>
+      </div>
+    </article>
+  {% endfor %}
+</section>
+{% endblock %}

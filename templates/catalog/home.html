@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Pulse Music 首页{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">Pulse Music</span>
+    <h1>一个聚合歌曲、歌手与歌单内容的音乐网站</h1>
+    <p class="lead">这里收录了热门单曲、独立音乐人、新专辑和主题歌单，也提供留言交流页面，方便分享你最近在听的音乐与推荐理由。</p>
+    <div class="button-row">
+      <a class="button button-primary" href="/songs/">浏览歌曲</a>
+      <a class="button button-secondary" href="/contact/">留下推荐</a>
+    </div>
+  </div>
+  <div class="hero-panel">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span>歌手数</span>
+        <strong>{{ stats.artists }}</strong>
+      </div>
+      <div class="stat-card">
+        <span>专辑数</span>
+        <strong>{{ stats.albums }}</strong>
+      </div>
+      <div class="stat-card">
+        <span>歌曲数</span>
+        <strong>{{ stats.songs }}</strong>
+      </div>
+      <div class="stat-card">
+        <span>歌单数</span>
+        <strong>{{ stats.playlists }}</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <span class="eyebrow">Featured Songs</span>
+    <h2>首页推荐歌曲</h2>
+  </div>
+  <div class="card-grid">
+    {% for song in featured_songs %}
+      <article class="music-card">
+        <span class="pill">{{ song.mood }}</span>
+        <h3>{{ song.title }}</h3>
+        <p>{{ song.artist.name }}{% if song.album %} · {{ song.album.title }}{% endif %}</p>
+        <div class="meta-row">
+          <span>{{ song.duration }}</span>
+          <strong>{{ song.plays }} 次播放</strong>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="two-column">
+  <div class="panel">
+    <span class="eyebrow">Latest Albums</span>
+    <h2>新专辑速览</h2>
+    <div class="stack-list">
+      {% for album in latest_albums %}
+        <article class="list-item">
+          <strong>{{ album.title }}</strong>
+          <p>{{ album.artist.name }} · {{ album.release_year }}</p>
+          <span>{{ album.summary }}</span>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="panel">
+    <span class="eyebrow">Playlists</span>
+    <h2>本周推荐歌单</h2>
+    <div class="stack-list">
+      {% for playlist in playlists %}
+        <article class="list-item accent-card" style="--accent: {{ playlist.accent_color }}">
+          <strong>{{ playlist.title }}</strong>
+          <p>{{ playlist.curator }} · {{ playlist.theme }}</p>
+          <span>{{ playlist.description }}</span>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

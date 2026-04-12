@@ -1,0 +1,230 @@
+:root {
+  --bg: #0f1226;
+  --panel: rgba(24, 29, 58, 0.78);
+  --panel-strong: #171c3a;
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #f3f5ff;
+  --muted: #a9b0d0;
+  --primary: #7c5cff;
+  --primary-2: #22c1c3;
+  --accent: #ff6b81;
+  --shadow: 0 24px 60px rgba(3, 7, 24, 0.35);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: "Segoe UI", "PingFang SC", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(124, 92, 255, 0.25), transparent 26%),
+    radial-gradient(circle at top right, rgba(34, 193, 195, 0.2), transparent 22%),
+    linear-gradient(180deg, #0f1226 0%, #141938 52%, #0f1329 100%);
+}
+
+.shell { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+.main-shell { padding: 32px 0 44px; }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(20px);
+  background: rgba(15, 18, 38, 0.78);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner, .footer-card, .meta-row, .nav, .button-row, .toolbar .search-form {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.header-inner, .footer-card { justify-content: space-between; padding: 18px 0; }
+
+.brand { display: flex; gap: 12px; align-items: center; text-decoration: none; }
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+}
+.brand-copy strong { display: block; }
+.brand-copy small { color: var(--muted); }
+
+.nav { flex-wrap: wrap; }
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 999px;
+}
+.nav a.active, .nav a:hover {
+  color: var(--text);
+  background: rgba(124, 92, 255, 0.18);
+}
+
+.hero, .two-column {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.hero-copy, .hero-panel, .panel, .music-card, .artist-card, .playlist-card, .notice {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  border-radius: 28px;
+}
+
+.hero-copy, .hero-panel, .panel { padding: 28px; }
+
+.hero-copy h1, .page-head h1, .section-head h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.05;
+}
+.hero-copy h1 { font-size: clamp(2.7rem, 6vw, 4.5rem); margin: 12px 0; max-width: 11ch; }
+.page-head { margin-bottom: 22px; }
+.page-head h1 { font-size: 2.6rem; margin: 10px 0; }
+.lead { color: var(--muted); line-height: 1.8; }
+.eyebrow {
+  display: inline-flex;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #87f7ea;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button-primary { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: white; }
+.button-secondary { background: rgba(255,255,255,0.06); color: var(--text); border-color: var(--line); }
+
+.stats-grid, .card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.stat-card {
+  padding: 20px;
+  border-radius: 22px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--line);
+}
+.stat-card span { color: var(--muted); }
+.stat-card strong { display: block; margin-top: 10px; font-size: 2.1rem; }
+
+.section { margin-bottom: 28px; }
+.section-head { margin-bottom: 16px; }
+
+.music-card, .artist-card, .playlist-card {
+  padding: 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.artist-card::before, .playlist-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 5px;
+  background: var(--accent);
+}
+
+.artist-card { --accent: #7c5cff; }
+.playlist-card { --accent: #ff6b81; }
+
+.pill {
+  display: inline-flex;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  color: #b8ffef;
+  font-size: 0.85rem;
+}
+
+.meta-row { justify-content: space-between; color: var(--muted); }
+.meta-row strong { color: white; }
+
+.stack-list { display: grid; gap: 14px; }
+.list-item {
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--line);
+}
+.list-item strong { display: block; margin-bottom: 6px; }
+.list-item p { margin: 0 0 6px; color: var(--muted); }
+.list-item span { color: #dce3ff; line-height: 1.7; }
+
+.search-form { width: 100%; flex-wrap: wrap; }
+input, textarea, select {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.06);
+  color: white;
+  font: inherit;
+}
+textarea { resize: vertical; }
+
+.toolbar { margin-bottom: 20px; }
+.table-wrap { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th, .data-table td {
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.data-table th { color: var(--muted); font-size: 0.9rem; }
+.empty-cell { text-align: center; color: var(--muted); }
+
+.stack-form { display: grid; gap: 14px; }
+.stack-form label { display: grid; gap: 8px; }
+.stack-form span { font-weight: 600; }
+
+.notice {
+  padding: 14px 18px;
+  margin-bottom: 18px;
+}
+.notice.success { border-color: rgba(34, 197, 94, 0.28); color: #8ef0b0; }
+
+.site-footer { padding: 0 0 30px; color: var(--muted); }
+.footer-card { border-top: 1px solid var(--line); }
+code {
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.08);
+}
+
+@media (max-width: 980px) {
+  .hero, .two-column, .card-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .header-inner, .footer-card { flex-direction: column; align-items: stretch; }
+}
+
+@media (max-width: 720px) {
+  .shell { width: min(1180px, calc(100% - 18px)); }
+  .stats-grid { grid-template-columns: 1fr; }
+  .page-head h1 { font-size: 2.1rem; }
+  .hero-copy h1 { font-size: 2.5rem; }
+}

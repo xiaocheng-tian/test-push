@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Pulse Music{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">PM</span>
+        <span class="brand-copy">
+          <strong>Pulse Music</strong>
+          <small>城市音乐发现与精选歌单</small>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href="/" class="{% if request.path == '/' %}active{% endif %}">首页</a>
+        <a href="/songs/" class="{% if '/songs' in request.path %}active{% endif %}">歌曲库</a>
+        <a href="/artists/" class="{% if '/artists' in request.path %}active{% endif %}">歌手</a>
+        <a href="/playlists/" class="{% if '/playlists' in request.path %}active{% endif %}">推荐歌单</a>
+        <a href="/contact/" class="{% if '/contact' in request.path %}active{% endif %}">留言交流</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell main-shell">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="notice {{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-card">
+      <div>
+        <strong>Pulse Music</strong>
+        <p>收录独立流行、电子、City Pop 与治愈民谣内容，适合浏览歌曲、查看歌手信息和收藏灵感歌单。</p>
+      </div>
+      <div>
+        <p>常用页面：<code>/</code> <code>/songs/</code> <code>/artists/</code> <code>/playlists/</code> <code>/contact/</code> <code>/health/</code></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

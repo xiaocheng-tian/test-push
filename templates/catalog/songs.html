@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}歌曲库{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <span class="eyebrow">Songs</span>
+    <h1>歌曲库</h1>
+    <p class="lead">按歌名快速搜索，看看最近想听的旋律是否已经收录在这里。</p>
+  </div>
+</section>
+
+<section class="toolbar panel">
+  <form method="get" class="search-form">
+    <input type="text" name="q" value="{{ keyword }}" placeholder="输入歌曲名进行搜索">
+    <button type="submit" class="button button-primary">搜索</button>
+    <a href="/songs/" class="button button-secondary">重置</a>
+  </form>
+</section>
+
+<section class="panel">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>歌曲名</th>
+          <th>歌手</th>
+          <th>专辑</th>
+          <th>时长</th>
+          <th>风格</th>
+          <th>播放量</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for song in songs %}
+          <tr>
+            <td>{{ song.title }}</td>
+            <td>{{ song.artist.name }}</td>
+            <td>{% if song.album %}{{ song.album.title }}{% else %}单曲{% endif %}</td>
+            <td>{{ song.duration }}</td>
+            <td>{{ song.mood }}</td>
+            <td>{{ song.plays }}</td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="6" class="empty-cell">没有找到匹配的歌曲。</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}留言交流{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <span class="eyebrow">Contact</span>
+    <h1>留言交流</h1>
+    <p class="lead">写下最近循环播放的歌曲、想推荐的歌手，或者一段你最喜欢的听歌时刻。</p>
+  </div>
+</section>
+
+<section class="two-column">
+  <div class="panel">
+    <h2>留下你的音乐留言</h2>
+    <form method="post" class="stack-form">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <label>
+        <span>姓名</span>
+        {{ form.name }}
+      </label>
+      <label>
+        <span>邮箱</span>
+        {{ form.email }}
+      </label>
+      <label>
+        <span>主题</span>
+        {{ form.subject }}
+      </label>
+      <label>
+        <span>内容</span>
+        {{ form.content }}
+      </label>
+      <button type="submit" class="button button-primary">发布留言</button>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h2>最近留言</h2>
+    <div class="stack-list">
+      {% for item in recent_messages %}
+        <article class="list-item">
+          <strong>{{ item.name }} · {{ item.subject }}</strong>
+          <p>{{ item.email }}</p>
+          <span>{{ item.content }}</span>
+        </article>
+      {% empty %}
+        <p>还没有留言，来分享你的第一首心动单曲吧。</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}推荐歌单{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <span class="eyebrow">Playlists</span>
+    <h1>推荐歌单</h1>
+    <p class="lead">从深夜独处到清晨通勤，为不同情绪与场景挑一张刚刚好的歌单。</p>
+  </div>
+</section>
+
+<section class="card-grid">
+  {% for playlist in playlists %}
+    <article class="playlist-card" style="--accent: {{ playlist.accent_color }}">
+      <span class="pill">{{ playlist.theme }}</span>
+      <h3>{{ playlist.title }}</h3>
+      <p>{{ playlist.description }}</p>
+      <div class="meta-row">
+        <span>策划：{{ playlist.curator }}</span>
+        <strong>{{ playlist.song_count }} 首</strong>
+      </div>
+    </article>
+  {% endfor %}
+</section>
+{% endblock %}
